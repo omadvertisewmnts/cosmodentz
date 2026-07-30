@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoDentz Dental Clinic | Dr. Priyanka Sharma</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        tealBrand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 3px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen transition-colors duration-200">
+
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-2.5 px-4">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-tealBrand-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                    <i class="fa-solid fa-tooth"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 dark:text-white text-base leading-none">CosmoDentz</h1>
+                    <p class="text-[10px] text-tealBrand-600 dark:text-tealBrand-400 font-semibold">ISO 9001:2008 Certified</p>
+                </div>
+            </div>
+            
+            <button id="theme-toggle" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-sm" title="Toggle Dark/Light">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-3 py-4 space-y-4">
+        
+        <!-- Ultra Compact Profile Card -->
+        <section class="glass-card rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
+            <div class="flex items-center gap-3.5">
+                <!-- Profile Image / Logo -->
+                <div class="relative shrink-0">
+                    <div class="w-20 h-20 rounded-full ring-2 ring-tealBrand-500/40 p-0.5 bg-white dark:bg-slate-800 overflow-hidden flex items-center justify-center">
+                        <img src="logo.png" alt="CosmoDentz Logo" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full rounded-full bg-tealBrand-600 flex items-center justify-center text-white text-2xl font-black\'><i class=\'fa-solid fa-tooth\'></i></div>';">
+                    </div>
+                </div>
+
+                <!-- Info + Quick Call/WhatsApp next to doctor's name -->
+                <div class="flex-1 space-y-1 min-w-0">
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">
+                        CosmoDentz
+                    </h2>
+                    
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-200">
+                            Dr. Priyanka Sharma
+                        </span>
+                        
+                        <!-- Inline Contact Buttons inside doctor name row -->
+                        <div class="inline-flex items-center gap-1">
+                            <a href="tel:+917988785132" class="inline-flex items-center gap-1 bg-tealBrand-600 hover:bg-tealBrand-700 text-white text-[11px] px-2 py-0.5 rounded font-bold shadow-xs transition-colors" title="Call Doctor">
+                                <i class="fa-solid fa-phone text-[9px]"></i> Call
+                            </a>
+                            <a href="https://wa.me/917988785132?text=Hello%20Dr.%20Priyanka%20Sharma,%20I%20would%20like%20to%20inquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] px-2 py-0.5 rounded font-bold shadow-xs transition-colors" title="WhatsApp Doctor">
+                                <i class="fa-brands fa-whatsapp text-[10px]"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                        B.D.S., MIDA &nbsp;|&nbsp; Reg: <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">HN009580</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Contact Actions -->
+        <section class="grid grid-cols-2 gap-2">
+            <a href="https://wa.me/917988785132?text=Hello%20Dr.%20Priyanka%20Sharma,%20I%20would%20like%20to%20inquire%20about%20a%20dental%20appointment." target="_blank" rel="noopener noreferrer" 
+               class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition-transform active:scale-95">
+                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+            </a>
+
+            <a href="tel:+917988785132" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-tealBrand-600 hover:bg-tealBrand-700 text-white font-bold text-xs shadow transition-transform active:scale-95">
+                <i class="fa-solid fa-phone text-xs"></i> Call Primary
+            </a>
+
+            <a href="tel:+918708370756" class="flex items-center justify-center gap-2 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs transition-colors">
+                <i class="fa-solid fa-phone text-slate-400"></i> +91 87083 70756
+            </a>
+
+                    </section>
+
+        <!-- Clinic Locations -->
+        <section class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                    <i class="fa-solid fa-location-dot text-tealBrand-600 mr-1"></i> Clinic Locations
+                </h3>
+            </div>
+
+            <!-- Side-by-Side Clinic Cards Grid -->
+            <div class="grid grid-cols-2 gap-2">
+                <!-- Head Branch (Left) -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-1.5">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[8px] font-bold uppercase bg-tealBrand-500 text-white px-1.5 py-0.5 rounded">Head</span>
+                            <button onclick="copyToClipboard('Plot No. 2043, Gali No. 3, Rampura Mohalla, Opp. Red Square Market, Near Elite Cinema, Hisar – 125001, Haryana', 'Hisar Address')" class="text-slate-400 hover:text-tealBrand-600 text-[11px] px-1" title="Copy Address">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-[11px] leading-tight truncate">Hisar Clinic</h4>
+                        <p class="text-[9px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-2">
+                            Plot 2043, Gali 3, Rampura Mohalla, Hisar
+                        </p>
+                    </div>
+
+                    <!-- Google Maps Embed: Hisar -->
+                    <div class="w-full h-28 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d446197.6236905882!2d75.79015268562353!3d29.108074529952788!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391233006c46015d%3A0xdfb0db022161f6a4!2sCosmodentz%20dental%20clinic%20Dr%20Priyanka%20sharma!5e0!3m2!1sen!2sin!4v1785395627152!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+
+                    <div class="flex gap-1 text-[10px]">
+                        <a href="https://maps.google.com/?q=Rampura+Mohalla+Opp+Red+Square+Market+Near+Elite+Cinema+Hisar+Haryana+125001" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200 text-[10px]">
+                            <i class="fa-solid fa-location-arrow text-tealBrand-600"></i> Map
+                        </a>
+                        <a href="tel:+917988785132" class="px-2 py-1 rounded-lg bg-tealBrand-50 dark:bg-tealBrand-950 font-semibold text-tealBrand-700 dark:text-tealBrand-300">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Agroha Branch (Right) -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-1.5">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[8px] font-bold uppercase bg-sky-500 text-white px-1.5 py-0.5 rounded">Branch</span>
+                            <button onclick="copyToClipboard('Shop No. 10, Aggarsain Complex, Behind Canara Bank, Hisar Road, Agroha Mod – 125047, Haryana', 'Agroha Address')" class="text-slate-400 hover:text-tealBrand-600 text-[11px] px-1" title="Copy Address">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-[11px] leading-tight truncate">Agroha Clinic</h4>
+                        <p class="text-[9px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-2">
+                            Shop 10, Aggarsain Complex, Agroha Mod
+                        </p>
+                    </div>
+
+                    <!-- Google Maps Embed: Agroha -->
+                    <div class="w-full h-28 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1781104.3010081286!2d73.19972935625!3d29.319907400000012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3913d50028c26073%3A0x3437d48b40c4a890!2sCosmodentzdental%20clinic!5e0!3m2!1sen!2sin!4v1785395673733!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+
+                    <div class="flex gap-1 text-[10px]">
+                        <a href="https://maps.google.com/?q=Aggarsain+Complex+Behind+Canara+Bank+Hisar+Road+Agroha+Mod+125047" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200 text-[10px]">
+                            <i class="fa-solid fa-location-arrow text-sky-500"></i> Map
+                        </a>
+                        <a href="tel:+918708370756" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dental Services -->
+        <section class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1">
+                <i class="fa-solid fa-tooth text-tealBrand-600 mr-1"></i> Treatments & Services
+            </h3>
+
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-x-ray text-tealBrand-600"></i> Dental X-Ray
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-tooth text-tealBrand-600"></i> Root Canal (RCT)
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-crown text-tealBrand-600"></i> Crown & Bridge
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-teeth-open text-tealBrand-600"></i> Complete Denture
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-tealBrand-600"></i> Laser Filling
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-cubes text-tealBrand-600"></i> Post & Core
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-tealBrand-600"></i> Teeth Bleaching
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-gem text-tealBrand-600"></i> Dental Laminates
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-face-smile text-tealBrand-600"></i> Smile Design
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-screw text-tealBrand-600"></i> Dental Implant
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-spray-can-sparkles text-tealBrand-600"></i> Scaling & Cleaning
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-user-ninja text-tealBrand-600"></i> Wisdom Extraction
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pt-2 pb-4 text-[11px] text-slate-400 space-y-0.5">
+            <p class="font-semibold text-slate-600 dark:text-slate-300">CosmoDentz Dental Clinic</p>
+            <p>ISO 9001:2008 Certified Centre</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            showToast(isDark ? 'Dark Mode' : 'Light Mode');
+        });
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = 'pointer-events-auto flex items-center gap-2 px-3 py-2 rounded-xl shadow-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 transition-all duration-300 opacity-0 translate-y-2';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function copyToClipboard(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+                showToast(`${label} copied!`);
+            } else {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                showToast(`${label} copied!`);
+            }
+        }
+    </script>
+</body>
+</html>
